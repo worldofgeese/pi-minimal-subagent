@@ -93,12 +93,14 @@ function buildChildEnv(settings: Settings): NodeJS.ProcessEnv {
       }
       inheritedEnv[configuredKey] = configuredValue;
     }
+    inheritedEnv.PI_SUBAGENT_CHILD = "1";
     return inheritedEnv;
   }
 
   return {
     ...inheritedEnv,
     ...settings.environment,
+    PI_SUBAGENT_CHILD: "1",
   };
 }
 
